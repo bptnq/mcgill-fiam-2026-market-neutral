@@ -1,0 +1,37 @@
+[project]
+name = "mcgill-fiam-2026-market-neutral"
+version = "0.1.0"
+description = "Market-neutral US equity strategy - McGill-FIAM Asset Management Hackathon 2026 (finalist)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy",
+    "pandas",
+    "pyarrow",
+    "duckdb",
+    "scikit-learn",
+    "statsmodels",
+    "matplotlib",
+    "openpyxl",
+    "ipykernel",
+    "nbconvert",
+    "nbformat",
+    "nbclient",
+    # package de l'étape 1 (src/fiam/) : classement par paires du lot 39, et scipy importé directement
+    "lightgbm>=4.7.0",
+    "scipy",
+    "cvxpy>=1.9.3",
+    "skfolio==1.8.1",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+# lecture des 8-K par FinBERT (étape 1, lots 26 et 42), hors installation par défaut : uv sync --group texte
+texte = [
+    "sentencepiece>=0.2.2",
+    "torch>=2.14.0",
+    "transformers>=5.17.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
